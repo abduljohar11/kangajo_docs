@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Kangajo Docs
+Comment=Portable Snippet & Documentation Manager
+Exec=/usr/bin/kangajo_docs
+Icon=kangajo_docs
+Terminal=false
+Categories=Utility;Development;
+StartupWMClass=kangajo_docs

@@ -1,0 +1,25 @@
+[package]
+name = "kangajo_docs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rfd = "0.15"
+eframe = "0.38.0"
+egui-phosphor = "0.15"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[package.metadata.deb]
+maintainer = "Kangajo <kangajo@example.com>"
+copyright = "2026, Kangajo"
+extended-description = "Portable SQLite Snippet & Documentation Manager"
+section = "utility"
+priority = "optional"
+assets = [
+    ["target/release/kangajo_docs", "usr/bin/kangajo_docs", "755"],
+    ["assets/icon.svg", "usr/share/icons/hicolor/scalable/apps/kangajo_docs.svg", "644"],
+    ["assets/kangajo_docs.desktop", "usr/share/applications/kangajo_docs.desktop", "644"],
+]

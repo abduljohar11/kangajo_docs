@@ -1,0 +1,23 @@
+# Hasil kompilasi Rust &Cargo
+/target/
+**/*.rs.bk
+*.pdb
+
+# Database SQLite & file jurnal sementara
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Konfigurasi & daftar path DB lokal pengguna
+kangajo_db_list.txt
+kangajo_path.txt
+
+# File sementara sistem operasi & editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
