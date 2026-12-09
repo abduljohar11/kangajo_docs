@@ -28,12 +28,10 @@ Unduh file rilis terbaru untuk sistem operasi Anda dari halaman **[Releases](../
   sudo apt install ./kangajo_docs_*.deb
   ```
 
-````
-
 Aplikasi **Kangajo Docs** beserta ikon **KD** akan langsung muncul di menu aplikasi tanpa membuka jendela terminal.
 
-* **Windows:**
-Unduh file installer `.msi` atau `kangajo_docs.exe`, lalu jalankan seperti aplikasi desktop biasa.
+- **Windows:**
+  Unduh file installer `.msi` atau `kangajo_docs.exe`, lalu jalankan seperti aplikasi desktop biasa.
 
 ### 2. Menggunakan Database di Google Drive / Cloud
 
@@ -43,13 +41,13 @@ Unduh file installer `.msi` atau `kangajo_docs.exe`, lalu jalankan seperti aplik
 
 ---
 
-## Kompilasi dari Kode Sumber (*Build from Source*)
+## Kompilasi dari Kode Sumber (_Build from Source_)
 
 Pastikan **Rust & Cargo** sudah terpasang di sistem Anda:
 
 ```bash
 # Clone repositori
-git clone [https://github.com/abduljohar11/kangajo_docs.git](https://github.com/abduljohar11/kangajo_docs.git)
+git clone https://github.com/abduljohar11/kangajo_docs.git
 cd kangajo_docs
 
 # Jalankan mode pengembangan
@@ -58,7 +56,7 @@ cargo run
 # Atau kompilasi rilis optimal
 cargo build --release
 
-````
+```
 
 Untuk pemasangan otomatis ke menu aplikasi di Linux (beserta ikon **KD**), jalankan skrip instalasi yang tersedia:
 
@@ -74,3 +72,7 @@ chmod +x install_linux.sh
 
 Proyek ini dilisensikan di bawah [MIT License](https://www.google.com/search?q=LICENSE).
 EOF
+
+```
+
+```
