@@ -36,16 +36,60 @@ jobs:
         with:
           files: target/debian/*.deb
 
-  build-windows:
-    name: Build Windows (.exe)
-    runs-on: windows-latest
+  build-arch:
+    name: Build Arch Linux (.pkg.tar.zst)
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install build dependencies
+        run: |
+          pacman -Syu --noconfirm \
+            base-devel curl pkgconf \
+            libxcb libxkbcommon openssl gtk3 zstd
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+          echo "$HOME/.cargo/bin" >> $GITHUB_PATH
       - uses: Swatinem/rust-cache@v2
-      - name: Build release .exe
+      - name: Build release binary
         run: cargo build --release
-      - name: Upload .exe to Release
+      - name: Package Arch Linux archive (.pkg.tar.zst)
+        run: |
+          PKG_NAME="kangajo-docs"
+          PKG_VER="1.0.2"
+          PKG_ARCH="x86_64"
+          PKG_DIR="/tmp/pkgroot"
+
+          rm -rf "$PKG_DIR"
+          mkdir -p "$PKG_DIR/usr/bin" \
+                   "$PKG_DIR/usr/share/icons/hicolor/scalable/apps" \
+                   "$PKG_DIR/usr/share/applications"
+
+          cp "target/release/kangajo_docs" "$PKG_DIR/usr/bin/kangajo_docs"
+          chmod 755 "$PKG_DIR/usr/bin/kangajo_docs"
+
+          cp "assets/icon.svg" "$PKG_DIR/usr/share/icons/hicolor/scalable/apps/kangajo_docs.svg"
+          chmod 644 "$PKG_DIR/usr/share/icons/hicolor/scalable/apps/kangajo_docs.svg"
+
+          cp "assets/kangajo_docs.desktop" "$PKG_DIR/usr/share/applications/kangajo_docs.desktop"
+          chmod 644 "$PKG_DIR/usr/share/applications/kangajo_docs.desktop"
+
+          cat <<EOF > "$PKG_DIR/.PKGINFO"
+          pkgname = ${PKG_NAME}
+          pkgver = ${PKG_VER}-1
+          pkgdesc = Portable SQLite Snippet & Documentation Manager
+          url = https://github.com/${GITHUB_REPOSITORY}
+          arch = ${PKG_ARCH}
+          license = MIT
+          depend = gtk3
+          depend = libxkbcommon
+          depend = openssl
+          EOF
+
+          tar --zstd -cf "${PKG_NAME}-${PKG_VER}-1-${PKG_ARCH}.pkg.tar.zst" -C "$PKG_DIR" .
+      - name: Upload .pkg.tar.zst to Release
         uses: softprops/action-gh-release@v2
         with:
-          files: target/release/kangajo_docs.exe
+          files: "*.pkg.tar.zst"
